@@ -1,3 +1,4 @@
+import { SectionHeader } from "@/components/section-header"
 import { useEffect, useState } from "react"
 
 const GITHUB_USERNAME = "potakaaa"
@@ -54,9 +55,8 @@ export function GithubSection() {
   const weeks = data ? buildWeeks(data.contributions) : []
 
   return (
-    <section id="github" className="mx-auto w-full max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
-      <div className="mb-10 flex items-baseline justify-between border-b border-border pb-6">
-        <p className="text-xs tracking-[0.2em] text-muted-foreground uppercase">05 — github</p>
+    <section id="github" className="mx-auto w-full max-w-6xl px-6 py-20 sm:px-10 sm:py-24">
+      <SectionHeader label="05 — github">
         <a
           href={`https://github.com/${GITHUB_USERNAME}`}
           target="_blank"
@@ -65,7 +65,7 @@ export function GithubSection() {
         >
           @{GITHUB_USERNAME} ↗
         </a>
-      </div>
+      </SectionHeader>
 
       {errored ? (
         <p className="text-sm text-muted-foreground">Couldn&apos;t load GitHub contributions.</p>

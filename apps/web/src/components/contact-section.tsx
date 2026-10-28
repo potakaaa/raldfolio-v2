@@ -1,15 +1,19 @@
+import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react"
 import { PointerHighlight } from "@workspace/ui/components/ui/pointer-highlight"
+import { SectionHeader } from "@/components/section-header"
+import { availability, location, socials } from "@/data/site"
+
+const links = [
+  { ...socials[0], Icon: IconBrandGithub },
+  { ...socials[1], Icon: IconBrandLinkedin },
+]
 
 export function ContactSection() {
   return (
-    <section id="contact" className="mx-auto w-full max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
-      <div className="mb-10 flex items-baseline justify-between border-b border-border pb-6">
-        <p className="text-xs tracking-[0.2em] text-muted-foreground uppercase">
-          06 — contact
-        </p>
-      </div>
+    <section id="contact" className="mx-auto w-full max-w-6xl px-6 py-20 sm:px-10 sm:py-24">
+      <SectionHeader label="06 — contact" />
 
-      <div className="flex flex-col items-center gap-8 py-16 text-center sm:py-24">
+      <div className="flex flex-col items-center gap-6 py-8 text-center sm:py-12">
         <h2 className="font-heading max-w-2xl text-4xl leading-tight font-medium text-foreground sm:text-5xl md:text-6xl">
           Let&apos;s{" "}
           <PointerHighlight
@@ -24,13 +28,38 @@ export function ContactSection() {
         <p className="max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
           Have a project in mind, or just want to say hi? My inbox is always open.
         </p>
+        <p className="text-sm text-foreground">
+          {availability}
+          {location && <span className="text-muted-foreground"> {location}</span>}
+        </p>
         <a
           href="mailto:helbirog@gmail.com"
           className="mt-2 rounded-md bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
         >
           helbirog@gmail.com
         </a>
+        <div className="flex items-center gap-6">
+          {links.map(({ label, href, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <Icon size={18} stroke={1.5} />
+              {label}
+            </a>
+          ))}
+        </div>
       </div>
+
+      <footer className="mt-12 flex items-center justify-between border-t border-border pt-6 text-xs text-muted-foreground">
+        <p>© {new Date().getFullYear()} Rald Helbiro Jr.</p>
+        <a href="#top" className="transition-colors hover:text-foreground">
+          Back to top ↑
+        </a>
+      </footer>
     </section>
   )
 }

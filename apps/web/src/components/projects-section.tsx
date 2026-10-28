@@ -1,3 +1,4 @@
+import { SectionHeader } from "@/components/section-header"
 import {
   DraggableCardBody,
   DraggableCardContainer,
@@ -42,7 +43,7 @@ function ProjectCardContent({ project }: { project: Project }) {
           {project.stack.map((tech) => (
             <span
               key={tech}
-              className="rounded-full border border-border px-2 py-0.5 text-[10px] tracking-wide text-muted-foreground uppercase"
+              className="rounded-full border border-border px-2 py-0.5 text-xs tracking-wide text-muted-foreground uppercase"
             >
               {tech}
             </span>
@@ -55,18 +56,17 @@ function ProjectCardContent({ project }: { project: Project }) {
 
 export function ProjectsSection() {
   return (
-    <section id="work" className="relative mx-auto w-full max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
-      <div className="mb-4 flex items-baseline justify-between border-b border-border pb-6">
-        <p className="text-xs tracking-[0.2em] text-muted-foreground uppercase">
-          02 — projects
-        </p>
+    <section id="work" className="relative mx-auto w-full max-w-6xl px-6 py-20 sm:px-10 sm:py-24">
+      <SectionHeader label="02 — projects">
         <a
-          href="#"
+          href="https://github.com/potakaaa"
+          target="_blank"
+          rel="noopener noreferrer"
           className="text-xs tracking-[0.15em] text-muted-foreground uppercase transition-colors hover:text-foreground"
         >
-          All projects →
+          All projects ↗
         </a>
-      </div>
+      </SectionHeader>
 
       <DraggableCardContainer className="relative hidden min-h-[620px] w-full items-center justify-center md:flex">
         {projects.map((project) => (

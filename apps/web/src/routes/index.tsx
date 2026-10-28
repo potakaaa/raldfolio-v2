@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router"
+import { BootSplash } from "@/components/boot-splash"
 import { SiteNavbar } from "@/components/site-navbar"
 import { Hero } from "@/components/hero"
 import { ProjectsSection } from "@/components/projects-section"
@@ -12,6 +13,7 @@ export const Route = createFileRoute("/")({ component: App })
 function App() {
   return (
     <>
+      <BootSplash />
       <SiteNavbar />
       <Hero />
       <ProjectsSection />

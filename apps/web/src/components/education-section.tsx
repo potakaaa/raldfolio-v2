@@ -1,3 +1,4 @@
+import { SectionHeader } from "@/components/section-header"
 import { IconAward, IconSchool } from "@tabler/icons-react"
 import { education, certifications } from "@/data/education"
 
@@ -5,17 +6,13 @@ export function EducationSection() {
   return (
     <section
       id="education"
-      className="mx-auto w-full max-w-6xl px-6 py-24 sm:px-10 sm:py-32"
+      className="mx-auto w-full max-w-6xl px-6 py-20 sm:px-10 sm:py-24"
     >
-      <div className="mb-6 flex items-baseline justify-between border-b border-border pb-6">
-        <p className="text-xs tracking-[0.2em] text-muted-foreground uppercase">
-          04 — education
-        </p>
-      </div>
+      <SectionHeader label="04 — education" />
 
       <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-12">
         <div>
-          <p className="mb-6 flex items-center gap-2 text-[11px] tracking-wide text-muted-foreground uppercase">
+          <p className="mb-6 flex items-center gap-2 text-xs tracking-wide text-muted-foreground uppercase">
             <IconSchool size={14} stroke={1.5} />
             Education
           </p>
@@ -40,7 +37,7 @@ export function EducationSection() {
         </div>
 
         <div>
-          <p className="mb-6 flex items-center gap-2 text-[11px] tracking-wide text-muted-foreground uppercase">
+          <p className="mb-6 flex items-center gap-2 text-xs tracking-wide text-muted-foreground uppercase">
             <IconAward size={14} stroke={1.5} />
             Certifications & recognition
           </p>

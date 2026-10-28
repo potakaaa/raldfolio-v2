@@ -1,6 +1,6 @@
 import { IconBrandGithub, IconBrandLinkedin, IconMail } from "@tabler/icons-react"
 import { Spotlight } from "@workspace/ui/components/ui/spotlight"
-import { DitherShader } from "@workspace/ui/components/ui/dither-shader"
+import { ParticlePortrait } from "@workspace/ui/components/ui/particle-portrait"
 import { heroStats, profile, socials } from "@/data/site"
 
 const socialIcons = {
@@ -19,17 +19,11 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pt-32 pb-16 sm:px-10 sm:pt-40 sm:pb-20">
         <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[280px_1fr] md:gap-16">
-          <div className="mx-auto aspect-square w-full max-w-[240px] shrink-0 overflow-hidden border border-border sm:max-w-[280px] md:mx-0">
-            <DitherShader
+          <div className="mx-auto aspect-square w-full max-w-[240px] shrink-0 border border-border sm:max-w-[280px] md:mx-0">
+            <ParticlePortrait
               src={profile.photo.src}
+              label={profile.photo.alt}
               className="h-full w-full"
-              ditherMode="bayer"
-              colorMode="grayscale"
-              gridSize={1}
-              brightness={0.16}
-              contrast={1.1}
-              threshold={0.2}
-              objectFit="cover"
             />
           </div>
 
@@ -70,7 +64,7 @@ export function Hero() {
               <span className="font-heading text-3xl font-medium text-foreground sm:text-4xl">
                 {stat.value}
               </span>
-              <span className="text-[11px] tracking-[0.15em] text-muted-foreground uppercase">
+              <span className="text-xs tracking-[0.15em] text-muted-foreground uppercase">
                 {stat.label}
               </span>
             </div>

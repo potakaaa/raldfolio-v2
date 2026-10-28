@@ -32,3 +32,8 @@ export const navItems = [
   { name: "Experience", link: "#experience" },
   { name: "Contact", link: "#contact" },
 ] as const
+
+export const availability = "Available for freelance projects and full-time roles."
+
+// TODO(user): add location / timezone here (e.g. "Based in …, UTC+8") and the contact section will show it.
+export const location: string | null = null
