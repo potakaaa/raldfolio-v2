@@ -68,7 +68,7 @@ export function ProjectsSection() {
         </a>
       </SectionHeader>
 
-      <DraggableCardContainer className="relative hidden min-h-[960px] w-full items-center justify-center md:flex">
+      <DraggableCardContainer className="relative hidden min-h-[1140px] w-full items-center justify-center md:flex">
         {projects.map((project) => (
           <div
             key={project.id}

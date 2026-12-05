@@ -180,4 +180,18 @@ export const projects: readonly Project[] = [
     top: "66%",
     left: "68%",
   },
+  {
+    id: "claude-wrapped",
+    title: "Claude Wrapped",
+    description:
+      "Your year in Claude Code as story cards you can post, built from local session logs that never leave your computer.",
+    stack: ["Node.js", "JavaScript", "WebGL", "Vercel"],
+    image: "/media/claude-wrapped-mockup.webp",
+    alt: "Claude Wrapped site on a laptop and a story card on a phone",
+    liveUrl: "https://claudewrapped.rald.site",
+    githubUrl: "https://github.com/potakaaa/claude-wrapped",
+    rotate: -4,
+    top: "80%",
+    left: "36%",
+  },
 ] as const
