@@ -8,6 +8,29 @@ export type ExperienceEntry = {
 
 export const experience: readonly ExperienceEntry[] = [
   {
+    role: "Full Stack AI Developer",
+    organization: "nüll.",
+    period: "11/2026 — Current",
+    description:
+      "Built ALP Connect, a meal booking app, kitchen dashboards, and an AI advisor for a catering company running a remote industrial site.",
+    highlights: [
+      "Built ALP Connect for a catering company running a remote industrial site",
+      "Shipped a meal booking app and kitchen dashboards",
+      "Added an AI advisor for managers",
+    ],
+  },
+  {
+    role: "Frontend UI/UX Developer",
+    organization: "Crewser",
+    period: "11/2026 — Current",
+    description:
+      "Design and build the UI and UX of a multilingual film-crew time tracking product, from the Flutter worker app to the Next.js admin dashboard.",
+    highlights: [
+      "Design and build the UI and UX of a multilingual crew time tracking product",
+      "Cover the Flutter worker app and the Next.js admin dashboard",
+    ],
+  },
+  {
     role: "Full Stack AI Specialist",
     organization: "Tech Quarters",
     period: "08/2026 — Current",
