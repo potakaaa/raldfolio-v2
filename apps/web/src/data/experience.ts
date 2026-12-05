@@ -45,19 +45,19 @@ export const experience: readonly ExperienceEntry[] = [
   {
     role: "Full Stack Typescript Engineer",
     organization: "PipBack",
-    period: "08/2026 — Current",
+    period: "08/2026 — 10/2026",
     description:
-      "Engineering the PipBack platform across customer-facing product surfaces and internal operations.",
+      "Engineered the PipBack platform across customer-facing product surfaces and internal operations.",
     highlights: [
-      "Engineer the PipBack platform end to end",
-      "Work across customer-facing product surfaces",
-      "Support internal operations tooling",
+      "Engineered the PipBack platform end to end",
+      "Worked across customer-facing product surfaces",
+      "Supported internal operations tooling",
     ],
   },
   {
     role: "Mobile Developer & Social Media Manager",
     organization: "Coach Marc LLC",
-    period: "06/2026 — Current",
+    period: "06/2026 — 10/2026",
     description:
       "Led SLICE mobile development, affiliate backend operations, partner tooling, and sales experiences across secure account flows, referrals, localization, accessibility, and customer trust.",
     highlights: [
