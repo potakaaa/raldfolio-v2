@@ -113,6 +113,16 @@ export const NavBody = ({ children, className, visible }: NavBodyProps) => {
   );
 };
 
+// Edge-weighted displacement map: neutral grey centre, red/green ramps at the rim bend the backdrop like iOS liquid glass.
+const LiquidGlassFilter = () => (
+  <svg aria-hidden="true" width="0" height="0" className="absolute">
+    <filter id="liquid-glass" x="0" y="0" width="100%" height="100%" primitiveUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
+      <feImage x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='r'%3E%3Cstop stop-color='%23000'/%3E%3Cstop offset='1' stop-color='%23f00'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23000'/%3E%3Cstop offset='1' stop-color='%230f0'/%3E%3C/linearGradient%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='100' height='40' fill='url(%23r)'/%3E%3Crect width='100' height='40' fill='url(%23g)' style='mix-blend-mode:screen'/%3E%3Crect x='9' y='7' width='82' height='26' rx='13' fill='%23808080' filter='url(%23b)'/%3E%3C/svg%3E" />
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="0.12" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+);
+
 export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
   const [hovered, setHovered] = useState<number | null>(null);
 
@@ -124,6 +134,7 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
         className,
       )}
     >
+      <LiquidGlassFilter />
       {items.map((item, idx) => (
         <a
           onMouseEnter={() => setHovered(idx)}
@@ -132,13 +143,13 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
           key={`link-${idx}`}
           href={item.link}
         >
+          <span className="relative z-20">{item.name}</span>
           {hovered === idx && (
             <motion.div
               layoutId="hovered"
-              className="absolute inset-0 h-full w-full rounded-full bg-gray-100 dark:bg-neutral-800"
+              className="liquid-glass pointer-events-none absolute inset-0 z-30 h-full w-full rounded-full"
             />
           )}
-          <span className="relative z-20">{item.name}</span>
         </a>
       ))}
     </motion.div>
