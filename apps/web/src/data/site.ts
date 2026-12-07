@@ -22,7 +22,7 @@ export const socials = [
 export const heroStats = [
   { value: "23K+", label: "GitHub Contributions" },
   { value: "4+", label: "Years Experience" },
-  { value: "3", label: "Hackathons" },
+  { value: "10+", label: "Clients" },
   { value: "30+", label: "Projects Shipped" },
 ] as const
 
