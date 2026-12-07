@@ -1,17 +1,35 @@
-import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react"
-import { GlassIcon, playHoverTick } from "@workspace/ui/components/ui/glass-icon"
+import * as React from "react"
+import { EnvelopeSimple, GithubLogo, LinkedinLogo } from "@phosphor-icons/react"
+import { GlassIcon } from "@workspace/ui/components/ui/glass-icon"
 import { Spotlight } from "@workspace/ui/components/ui/spotlight"
 import { ParticlePortrait } from "@workspace/ui/components/ui/particle-portrait"
 import { heroStats, profile, socials } from "@/data/site"
 
 const socialIcons = {
-  github: IconBrandGithub,
-  linkedin: IconBrandLinkedin,
+  github: GithubLogo,
+  linkedin: LinkedinLogo,
+  mail: EnvelopeSimple,
 } as const
 
-function SocialIcon({ name }: { name: keyof typeof socialIcons }) {
-  const Icon = socialIcons[name]
-  return <Icon size={18} stroke={1.5} />
+function Stat({ stat }: { stat: (typeof heroStats)[number] }) {
+  const plus = stat.value.endsWith("+")
+  return (
+    <div
+      data-jiggicon-trigger
+      className="group relative flex flex-col gap-1 px-6 py-6 sm:px-8"
+    >
+      <span className="mb-3 grid size-10 place-items-center rounded-xl sm:absolute sm:mb-0 bg-emerald-400/[0.07] ring-1 ring-emerald-400/15 transition duration-300 group-hover:bg-emerald-400/[0.12] group-hover:shadow-[0_0_28px_-4px_rgb(52_211_153/0.45)] sm:top-6 sm:right-6">
+        <GlassIcon name={stat.icon} tone="accent" size={24} />
+      </span>
+      <span className="font-heading text-3xl font-medium text-foreground sm:text-4xl">
+        {plus ? stat.value.slice(0, -1) : stat.value}
+        {plus && <span className="text-emerald-400">+</span>}
+      </span>
+      <span className="text-xs tracking-[0.15em] text-muted-foreground uppercase">
+        {stat.label}
+      </span>
+    </div>
+  )
 }
 
 export function Hero() {
@@ -54,11 +72,7 @@ export function Hero() {
                     rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
                     className="text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    {social.icon === "mail" ? (
-                      <GlassIcon name="mail" size={20} />
-                    ) : (
-                      <SocialIcon name={social.icon} />
-                    )}
+                    {React.createElement(socialIcons[social.icon], { size: 20, weight: "duotone" })}
                   </a>
                 )
               })}
@@ -68,15 +82,7 @@ export function Hero() {
 
         <div className="mt-16 grid grid-cols-2 divide-x divide-y divide-border border-t border-border md:mt-24 md:grid-cols-4 md:divide-y-0">
           {heroStats.map((stat) => (
-            <div key={stat.label} onPointerEnter={playHoverTick} className="group flex flex-col gap-1 px-6 py-6 sm:px-8">
-              <GlassIcon name={stat.icon} size={28} className="mb-2 group-hover:scale-110" />
-              <span className="font-heading text-3xl font-medium text-foreground sm:text-4xl">
-                {stat.value}
-              </span>
-              <span className="text-xs tracking-[0.15em] text-muted-foreground uppercase">
-                {stat.label}
-              </span>
-            </div>
+            <Stat key={stat.label} stat={stat} />
           ))}
         </div>
         <div className="border-b border-border" />

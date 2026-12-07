@@ -1,76 +1,43 @@
 "use client"
+import { Calendar, Handshake, Rocket, Trophy } from "jiggicons-react"
+import type { JiggiconProps } from "jiggicons-react"
 import { cn } from "@workspace/ui/lib/utils"
+// Paid icons: fetched at build by `pnpm -F @workspace/ui icons` (gitignored, licence key required).
+import { Commit, Dismiss, HatGraduation, Navigation, Speaker, SpeakerMute } from "../jiggicons"
 
-// Jiggicons glass SVGs in apps/web/public/icons, back layer lightened for the dark theme.
-export type GlassIconName =
-  | "commit"
-  | "calendar"
-  | "handshake"
-  | "rocket"
-  | "mail"
-  | "hat-graduation"
-  | "trophy"
-  | "speaker"
-  | "speaker-mute"
-  | "dismiss"
-  | "navigation"
-
-let ctx: AudioContext | null = null
-let last = 0
-
-// Soft glassy tick. Browsers keep audio locked until the first click or tap on the page.
-export function playHoverTick() {
-  if (typeof window === "undefined") return
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-  const now = performance.now()
-  if (now - last < 60) return
-  last = now
-  ctx ??= new AudioContext()
-  if (ctx.state !== "running") return
-  const t = ctx.currentTime
-  const osc = ctx.createOscillator()
-  const gain = ctx.createGain()
-  osc.type = "sine"
-  osc.frequency.setValueAtTime(1800, t)
-  osc.frequency.exponentialRampToValueAtTime(1100, t + 0.05)
-  gain.gain.setValueAtTime(0.0001, t)
-  gain.gain.exponentialRampToValueAtTime(0.05, t + 0.004)
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.07)
-  osc.connect(gain).connect(ctx.destination)
-  osc.start(t)
-  osc.stop(t + 0.08)
+const icons = {
+  commit: Commit,
+  calendar: Calendar,
+  handshake: Handshake,
+  rocket: Rocket,
+  trophy: Trophy,
+  "hat-graduation": HatGraduation,
+  speaker: Speaker,
+  "speaker-mute": SpeakerMute,
+  dismiss: Dismiss,
+  navigation: Navigation,
 }
 
-if (typeof window !== "undefined") {
-  window.addEventListener(
-    "pointerdown",
-    () => {
-      ctx ??= new AudioContext()
-      void ctx.resume()
-    },
-    { once: true },
-  )
-}
+export type GlassIconName = keyof typeof icons
 
+/** Jiggicons glass icon with its own motion and sound. `tone` recolours the glass for the dark theme. */
 export function GlassIcon({
   name,
-  size = 20,
+  tone = "light",
   className,
-}: {
+  ...props
+}: Omit<JiggiconProps, "variant"> & {
   name: GlassIconName
-  size?: number
-  className?: string
+  tone?: "light" | "accent"
 }) {
+  const Icon = icons[name]
   return (
-    <img
-      src={`/icons/${name}.svg`}
-      width={size}
-      height={size}
-      alt=""
-      aria-hidden="true"
-      draggable={false}
-      onPointerEnter={playHoverTick}
-      className={cn("inline-block shrink-0 transition-transform duration-200 hover:scale-110", className)}
+    <Icon
+      variant="glass"
+      sound
+      volume={0.6}
+      className={cn(tone === "accent" ? "glass-accent" : "glass-light", "shrink-0", className)}
+      {...props}
     />
   )
 }

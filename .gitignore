@@ -17,3 +17,6 @@ todos.json
 
 # typescript
 *.tsbuildinfo
+
+# Jiggicons paid icons: licensed to the key holder, never commit (fetched at build)
+packages/ui/src/components/jiggicons/

@@ -4,14 +4,15 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "vite dev --port 3000",
-    "build": "vite build",
+    "dev": "pnpm -F @workspace/ui icons && vite dev --port 3000",
+    "build": "pnpm -F @workspace/ui icons && vite build",
     "preview": "vite preview",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
     "@tabler/icons-react": "^3.46.0",
     "@tailwindcss/vite": "^4",
     "@tanstack/react-devtools": "latest",
