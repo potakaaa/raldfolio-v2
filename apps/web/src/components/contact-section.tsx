@@ -1,11 +1,12 @@
-import { GithubLogo, LinkedinLogo } from "@phosphor-icons/react"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { GithubIcon, Linkedin01Icon } from "@hugeicons/core-free-icons"
 import { PointerHighlight } from "@workspace/ui/components/ui/pointer-highlight"
 import { SectionHeader } from "@/components/section-header"
 import { availability, location, socials } from "@/data/site"
 
 const links = [
-  { ...socials[0], Icon: GithubLogo },
-  { ...socials[1], Icon: LinkedinLogo },
+  { ...socials[0], Icon: GithubIcon },
+  { ...socials[1], Icon: Linkedin01Icon },
 ]
 
 export function ContactSection() {
@@ -47,7 +48,7 @@ export function ContactSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
-              <Icon size={18} weight="duotone" />
+              <HugeiconsIcon icon={Icon} size={18} strokeWidth={1.6} className="text-emerald-400" />
               {label}
             </a>
           ))}

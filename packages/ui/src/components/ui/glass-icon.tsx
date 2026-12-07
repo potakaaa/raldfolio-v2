@@ -23,7 +23,7 @@ export type GlassIconName = keyof typeof icons
 /** Jiggicons glass icon with its own motion and sound. `tone` recolours the glass for the dark theme. */
 export function GlassIcon({
   name,
-  tone = "light",
+  tone = "accent",
   className,
   ...props
 }: Omit<JiggiconProps, "variant"> & {
