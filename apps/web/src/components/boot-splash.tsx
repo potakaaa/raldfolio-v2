@@ -1,6 +1,6 @@
 import * as React from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { IconVolume, IconVolumeOff } from "@tabler/icons-react"
+import { GlassIcon } from "@workspace/ui/components/ui/glass-icon"
 import { AnimatedSpan, Terminal, TypingAnimation } from "@workspace/ui/components/ui/terminal"
 
 const SESSION_KEY = "raldfolio:intro-seen"
@@ -70,11 +70,7 @@ export function BootSplash() {
             }}
             className="absolute top-6 right-6 text-white/60 transition-colors hover:text-white"
           >
-            {soundOn ? (
-              <IconVolume size={18} stroke={1.5} />
-            ) : (
-              <IconVolumeOff size={18} stroke={1.5} />
-            )}
+            <GlassIcon name={soundOn ? "speaker" : "speaker-mute"} size={20} />
           </button>
 
           <motion.div

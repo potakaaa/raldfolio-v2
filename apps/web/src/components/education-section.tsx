@@ -1,5 +1,5 @@
 import { SectionHeader } from "@/components/section-header"
-import { IconAward, IconSchool } from "@tabler/icons-react"
+import { GlassIcon } from "@workspace/ui/components/ui/glass-icon"
 import { education, certifications } from "@/data/education"
 
 export function EducationSection() {
@@ -13,7 +13,7 @@ export function EducationSection() {
       <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-12">
         <div>
           <p className="mb-6 flex items-center gap-2 text-xs tracking-wide text-muted-foreground uppercase">
-            <IconSchool size={14} stroke={1.5} />
+            <GlassIcon name="hat-graduation" size={18} />
             Education
           </p>
           <div className="flex flex-col divide-y divide-border border-t border-border">
@@ -38,7 +38,7 @@ export function EducationSection() {
 
         <div>
           <p className="mb-6 flex items-center gap-2 text-xs tracking-wide text-muted-foreground uppercase">
-            <IconAward size={14} stroke={1.5} />
+            <GlassIcon name="trophy" size={18} />
             Certifications & recognition
           </p>
           <div className="flex flex-col divide-y divide-border border-t border-border">

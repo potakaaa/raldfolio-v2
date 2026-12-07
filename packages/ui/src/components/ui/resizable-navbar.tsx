@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@workspace/ui/lib/utils";
-import { IconMenu2, IconX } from "@tabler/icons-react";
+import { GlassIcon } from "@workspace/ui/components/ui/glass-icon";
 import {
   motion,
   AnimatePresence,
@@ -223,9 +223,9 @@ export const MobileNavToggle = ({
   onClick: () => void;
 }) => {
   return isOpen ? (
-    <IconX className="text-black dark:text-white" onClick={onClick} />
+    <button type="button" aria-label="Close menu" onClick={onClick}><GlassIcon name="dismiss" size={24} /></button>
   ) : (
-    <IconMenu2 className="text-black dark:text-white" onClick={onClick} />
+    <button type="button" aria-label="Open menu" onClick={onClick}><GlassIcon name="navigation" size={24} /></button>
   );
 };
 

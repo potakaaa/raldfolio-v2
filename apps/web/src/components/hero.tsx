@@ -1,4 +1,5 @@
-import { IconBrandGithub, IconBrandLinkedin, IconMail } from "@tabler/icons-react"
+import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react"
+import { GlassIcon, playHoverTick } from "@workspace/ui/components/ui/glass-icon"
 import { Spotlight } from "@workspace/ui/components/ui/spotlight"
 import { ParticlePortrait } from "@workspace/ui/components/ui/particle-portrait"
 import { heroStats, profile, socials } from "@/data/site"
@@ -6,8 +7,12 @@ import { heroStats, profile, socials } from "@/data/site"
 const socialIcons = {
   github: IconBrandGithub,
   linkedin: IconBrandLinkedin,
-  mail: IconMail,
 } as const
+
+function SocialIcon({ name }: { name: keyof typeof socialIcons }) {
+  const Icon = socialIcons[name]
+  return <Icon size={18} stroke={1.5} />
+}
 
 export function Hero() {
   return (
@@ -40,7 +45,6 @@ export function Hero() {
 
             <div className="mt-8 flex items-center justify-center gap-5 md:justify-start">
               {socials.map((social) => {
-                const Icon = socialIcons[social.icon]
                 return (
                   <a
                     key={social.label}
@@ -50,7 +54,11 @@ export function Hero() {
                     rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
                     className="text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    <Icon size={18} stroke={1.5} />
+                    {social.icon === "mail" ? (
+                      <GlassIcon name="mail" size={20} />
+                    ) : (
+                      <SocialIcon name={social.icon} />
+                    )}
                   </a>
                 )
               })}
@@ -60,7 +68,8 @@ export function Hero() {
 
         <div className="mt-16 grid grid-cols-2 divide-x divide-y divide-border border-t border-border md:mt-24 md:grid-cols-4 md:divide-y-0">
           {heroStats.map((stat) => (
-            <div key={stat.label} className="flex flex-col gap-1 px-6 py-6 sm:px-8">
+            <div key={stat.label} onPointerEnter={playHoverTick} className="group flex flex-col gap-1 px-6 py-6 sm:px-8">
+              <GlassIcon name={stat.icon} size={28} className="mb-2 group-hover:scale-110" />
               <span className="font-heading text-3xl font-medium text-foreground sm:text-4xl">
                 {stat.value}
               </span>
