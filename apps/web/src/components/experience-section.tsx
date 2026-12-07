@@ -53,7 +53,7 @@ export function ExperienceSection() {
                     key={name}
                     className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-muted-foreground hover:text-foreground"
                   >
-                    <Icon size={14} stroke={1.5} className="text-emerald-400" />
+                    <Icon size={14} stroke={1.5} />
                     {name}
                   </span>
                 ))}

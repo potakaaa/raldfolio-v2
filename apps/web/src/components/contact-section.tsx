@@ -48,7 +48,7 @@ export function ContactSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
-              <HugeiconsIcon icon={Icon} size={18} strokeWidth={1.6} className="text-emerald-400" />
+              <HugeiconsIcon icon={Icon} size={18} strokeWidth={1.6} />
               {label}
             </a>
           ))}

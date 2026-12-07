@@ -70,7 +70,7 @@ export function Hero() {
                     rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
                     className="text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    <HugeiconsIcon icon={socialIcons[social.icon]} size={20} strokeWidth={1.6} className="text-emerald-400" />
+                    <HugeiconsIcon icon={socialIcons[social.icon]} size={20} strokeWidth={1.6} />
                   </a>
                 )
               })}

@@ -167,6 +167,8 @@
 .glass-light stop[stop-color="#161617"] { stop-color: #4b4b50; }
 .glass-accent stop[stop-color="#5b5b5e"] { stop-color: #6ee7b7; }
 .glass-accent stop[stop-color="#161617"] { stop-color: #047857; }
+.glass-accent stop[stop-color="#e3e3e5"] { stop-color: #a7f3d0; }
+.glass-accent stop[stop-color="#bbbbc0"] { stop-color: #34d399; }
 
 /* iOS-style liquid glass pill. Chromium refracts through #liquid-glass (see resizable-navbar);
    Safari/Firefox drop the url() line and keep the frosted blur above it. */
