@@ -16,7 +16,7 @@ function Stat({ stat }: { stat: (typeof heroStats)[number] }) {
     <div data-jiggicon-trigger className="relative flex flex-col gap-1 px-6 py-6 sm:px-8">
       <GlassIcon
         name={stat.icon}
-        tone="accent"
+        tone={stat.tone}
         size={28}
         className="mb-3 sm:absolute sm:top-7 sm:right-7 sm:mb-0"
       />

@@ -28,7 +28,7 @@ export function GlassIcon({
   ...props
 }: Omit<JiggiconProps, "variant"> & {
   name: GlassIconName
-  tone?: "light" | "accent"
+  tone?: "light" | "accent" | "sky" | "amber" | "pink"
 }) {
   const Icon = icons[name]
   return (
@@ -36,7 +36,7 @@ export function GlassIcon({
       variant="glass"
       sound
       volume={0.6}
-      className={cn(tone === "accent" ? "glass-accent" : "glass-light", "shrink-0", className)}
+      className={cn(`glass-${tone}`, "shrink-0", className)}
       {...props}
     />
   )
