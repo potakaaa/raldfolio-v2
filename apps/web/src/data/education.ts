@@ -9,7 +9,7 @@ export const education: readonly EducationEntry[] = [
   {
     degree: "Computer Science",
     institution: "USTP - CDO",
-    period: "2018 — 2022",
+    period: "2022 — 2027",
     description:
       "Currently pursuing undergraduate studies with a strong focus on software development, algorithms, and web technologies.",
   },

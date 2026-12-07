@@ -20,10 +20,10 @@ export const socials = [
 ] as const
 
 export const heroStats = [
-  { value: "8K+", label: "GitHub Contributions" },
+  { value: "23K+", label: "GitHub Contributions" },
   { value: "4+", label: "Years Experience" },
   { value: "3", label: "Hackathons" },
-  { value: "10+", label: "Projects Shipped" },
+  { value: "30+", label: "Projects Shipped" },
 ] as const
 
 export const navItems = [
